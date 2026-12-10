@@ -1396,10 +1396,13 @@ html[lang=ru] .doc-in[lang=en],html[lang=en] .doc-in[lang=ru]{display:none}
   const s=portrait?2.9:1.18, R=2.7;
   ttl.style.transform='scaleY('+s+')'; ttl.style.fontSize='100px';
   const ww=[...ttl.querySelectorAll('span')].reduce((a,x)=>a+x.offsetWidth,0);
-  const fw=100*W*.94/ww;
+  ttl.style.letterSpacing='0px';
+  let ww2=ww; { const ref=document.createElement('span'); ref.textContent='ПОРТФОЛИО'; ref.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;letter-spacing:0;font:inherit;font-size:100px'; ttl.appendChild(ref); ww2=Math.max(ww,ref.offsetWidth); ref.remove(); }
+  const fw=100*W*.94/ww2;
   const per=s*(A0+CAP*(HAT+R));
   const fh=(V*.96-V*.03)/per;
   const f=Math.min(fw,fh); ttl.style.fontSize=f+'px';
+  { const nch=ttl.textContent.replace(/\s/g,'').length, natural=ww*f/100, target=Math.min(W*.94,ww2*f/100); if(portrait&&target-natural>2&&nch>1) ttl.style.letterSpacing=((target-natural)/nch)+'px'; }
   const capTopOff=s*A0*f, capH=s*CAP*f, H=R*capH;
   const total=capTopOff+capH*HAT+H;
   const top=Math.max(V*.03,(V-total)/2);
