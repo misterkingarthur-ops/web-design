@@ -1245,7 +1245,10 @@ html[lang=ru] .doc-in[lang=en],html[lang=en] .doc-in[lang=ru]{display:none}
   const hb = document.querySelector('.hero').getBoundingClientRect();
   const sz = Math.max(64, Math.min(130, W * .072));
   place(PK.sticky, o.left - hb.left + o.width * .55, Math.max(capTop - sz * .05, sz * .62 + 6), sz, sz / PAR.sticky, -7, 3.5, { overTitle: true });
-  place(PK.tape, last.right - hb.left - 30, capBottom - 8, Math.max(60, sz * .8), Math.max(18, sz * .22), -28, 3.6, { overTitle: true });
+  if (!place(PK.tape, last.right - hb.left - 30, capBottom - 8, Math.max(60, sz * .8), Math.max(18, sz * .22), -28, 3.6, { overTitle: true })) {
+   const tw = Math.max(50, Math.min(sz * .8, W - 4 - (chr.x + chr.w) - 14)), cxT = Math.min(W - 10 - tw / 2, Math.max(chr.x + chr.w + tw / 2 + 7, last.right - hb.left - 30));
+   place(PK.tape, cxT, capBottom - 8, tw, Math.max(16, tw * .28), -28, 3.6, { overTitle: true });
+  }
   // typographic markup, measured from the real glyph ink so every line sits exactly on the letters
   const TT = document.querySelector('.hero-ttl');
   const sY = parseFloat((getComputedStyle(TT).transform.match(/matrix\(([^)]+)\)/) || [0, '1,0,0,1'])[1].split(',')[3]) || 1;
